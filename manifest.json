@@ -1,8 +1,8 @@
 {
     "manifest_version": 3,
-    "name": "TV Dashboard",
-    "version": "1.0",
-    "description": "Centro de control para streaming local",
+    "name": "Martin's TV Center",
+    "version": "2.1",
+    "description": "Dashboard personalizado para streaming",
     "chrome_url_overrides": {
         "newtab": "index.html"
     },

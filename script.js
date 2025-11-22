@@ -1,99 +1,139 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const grid = document.getElementById('link-grid');
+    // Referencias DOM
+    const container = document.getElementById('categories-container');
     const btnAddMode = document.getElementById('btn-add-mode');
     const formContainer = document.getElementById('add-form-container');
     const btnSave = document.getElementById('btn-save');
     const btnCancel = document.getElementById('btn-cancel');
+
+    // Inputs
     const inputName = document.getElementById('input-name');
     const inputUrl = document.getElementById('input-url');
+    const inputCategory = document.getElementById('input-category');
 
-    // Cargar links guardados al iniciar
+    // CARGAR LINKS AL INICIO
     loadLinks();
 
-    // Mostrar formulario
+    // EVENTOS DEL FORMULARIO
     btnAddMode.addEventListener('click', () => {
         formContainer.classList.remove('hidden');
         btnAddMode.classList.add('hidden');
+        inputName.focus();
     });
 
-    // Ocultar formulario
     btnCancel.addEventListener('click', () => {
-        formContainer.classList.add('hidden');
-        btnAddMode.classList.remove('hidden');
-        clearInputs();
+        hideForm();
     });
 
-    // Guardar nuevo link
     btnSave.addEventListener('click', () => {
         const name = inputName.value.trim();
         let url = inputUrl.value.trim();
+        const category = inputCategory.value;
 
-        if (!name || !url) return alert('Completa ambos campos');
+        if (!name || !url) return alert('Falta nombre o URL');
+        if (!url.startsWith('http')) url = 'https://' + url;
 
-        // Asegurar que tenga https://
-        if (!url.startsWith('http')) {
-            url = 'https://' + url;
-        }
-
-        saveLink({ name, url });
-        clearInputs();
-        formContainer.classList.add('hidden');
-        btnAddMode.classList.remove('hidden');
-        loadLinks(); // Recargar la grilla
+        saveLink({ name, url, category });
+        hideForm();
+        loadLinks();
     });
 
-    function saveLink(linkObj) {
-        let links = JSON.parse(localStorage.getItem('myTvLinks')) || [];
-        links.push(linkObj);
-        localStorage.setItem('myTvLinks', JSON.stringify(links));
+    function hideForm() {
+        formContainer.classList.add('hidden');
+        btnAddMode.classList.remove('hidden');
+        inputName.value = '';
+        inputUrl.value = '';
     }
 
-    function deleteLink(index) {
-        let links = JSON.parse(localStorage.getItem('myTvLinks')) || [];
-        links.splice(index, 1);
-        localStorage.setItem('myTvLinks', JSON.stringify(links));
+    function saveLink(obj) {
+        let links = JSON.parse(localStorage.getItem('martinTvLinks')) || [];
+        links.push(obj);
+        localStorage.setItem('martinTvLinks', JSON.stringify(links));
+    }
+
+    function deleteLinkByContent(linkToDelete) {
+        let links = JSON.parse(localStorage.getItem('martinTvLinks')) || [];
+        const newLinks = links.filter(l => l.url !== linkToDelete.url || l.name !== linkToDelete.name);
+        localStorage.setItem('martinTvLinks', JSON.stringify(newLinks));
         loadLinks();
     }
 
+    function getFavicon(url) {
+        try {
+            const domain = new URL(url).hostname;
+            return `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
+        } catch (e) {
+            return 'https://via.placeholder.com/24';
+        }
+    }
+
     function loadLinks() {
-        grid.innerHTML = '';
-        const links = JSON.parse(localStorage.getItem('myTvLinks')) || [];
+        container.innerHTML = '';
+        const links = JSON.parse(localStorage.getItem('martinTvLinks')) || [];
 
         if (links.length === 0) {
-            grid.innerHTML = '<p style="width:100%; color:#555;">No hay sitios guardados aún.</p>';
+            container.innerHTML = '<p style="text-align:center; color:#555;">No hay nada por aquí. ¡Añade algo!</p>';
             return;
         }
 
-        links.forEach((link, index) => {
-            const card = document.createElement('div');
-            card.className = 'link-card';
+        // Agrupar por categorías
+        const categories = ['Deportes', 'Peliculas', 'Series', 'Otros'];
+        const groups = {};
+        categories.forEach(cat => groups[cat] = []);
 
-            // El texto del sitio
-            const title = document.createElement('span');
-            title.textContent = link.name;
-
-            // Botón de borrar
-            const delBtn = document.createElement('button');
-            delBtn.className = 'delete-btn';
-            delBtn.innerHTML = '✕';
-            delBtn.onclick = (e) => {
-                e.stopPropagation(); // Evitar que abra el link al borrar
-                if (confirm('¿Borrar ' + link.name + '?')) deleteLink(index);
-            };
-
-            // Acción al hacer clic en la tarjeta: Abrir link
-            card.onclick = () => {
-                window.location.href = link.url;
-            };
-
-            card.appendChild(delBtn);
-            card.appendChild(title);
-            grid.appendChild(card);
+        links.forEach(link => {
+            const cat = link.category || 'Otros';
+            if (!groups[cat]) groups[cat] = []; // por si acaso
+            groups[cat].push(link);
         });
-    }
 
-    function clearInputs() {
-        inputName.value = '';
-        inputUrl.value = '';
+        // Renderizar HTML
+        categories.forEach(cat => {
+            const catLinks = groups[cat];
+            if (catLinks && catLinks.length > 0) {
+                // Crear sección
+                const section = document.createElement('div');
+                section.className = 'category-section';
+
+                const title = document.createElement('div');
+                title.className = 'category-title';
+                title.textContent = cat === 'Peliculas' ? 'Películas' : cat;
+                section.appendChild(title);
+
+                const grid = document.createElement('div');
+                grid.className = 'grid';
+
+                catLinks.forEach(link => {
+                    const card = document.createElement('div');
+                    card.className = 'link-card';
+
+                    const iconImg = document.createElement('img');
+                    iconImg.src = getFavicon(link.url);
+                    iconImg.className = 'site-icon';
+
+                    const nameSpan = document.createElement('span');
+                    nameSpan.className = 'site-name';
+                    nameSpan.textContent = link.name;
+
+                    const delBtn = document.createElement('button');
+                    delBtn.className = 'delete-btn';
+                    delBtn.innerHTML = '✕';
+                    delBtn.onclick = (e) => {
+                        e.stopPropagation();
+                        if (confirm('¿Borrar ' + link.name + '?')) deleteLinkByContent(link);
+                    };
+
+                    card.onclick = () => { window.location.href = link.url; };
+
+                    card.appendChild(iconImg);
+                    card.appendChild(nameSpan);
+                    card.appendChild(delBtn);
+                    grid.appendChild(card);
+                });
+
+                section.appendChild(grid);
+                container.appendChild(section);
+            }
+        });
     }
 });

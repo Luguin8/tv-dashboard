@@ -1,0 +1,174 @@
+body {
+    background-color: #0f0f0f;
+    color: #e0e0e0;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding-bottom: 50px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Animación de entrada */
+.fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+@keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease-out;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+h1 {
+    font-weight: 200;
+    font-size: 2.5rem;
+    margin: 0;
+    background: linear-gradient(to right, #fff, #aaa);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Botones de Cast */
+.cast-controls {
+    margin-top: 20px;
+}
+
+.btn-cast {
+    background-color: #fcba03; /* Un dorado/amarillo para destacar */
+    color: #000;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    box-shadow: 0 0 15px rgba(252, 186, 3, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-cast:hover {
+    transform: scale(1.05);
+    background-color: #ffcc33;
+}
+
+/* Secciones y Grid */
+.category-section {
+    margin-bottom: 40px;
+}
+
+.category-title {
+    color: #555;
+    border-bottom: 1px solid #333;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+/* Tarjetas */
+.link-card {
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    padding: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+}
+
+.link-card:hover {
+    background-color: #252525;
+    transform: translateY(-3px);
+    border-color: #444;
+}
+
+/* Iconos de las webs */
+.site-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+}
+
+.site-name {
+    font-weight: 500;
+    color: #fff;
+}
+
+.delete-btn {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    background: none;
+    border: none;
+    color: #444;
+    cursor: pointer;
+    font-size: 12px;
+    opacity: 0; /* Solo se ve al pasar el mouse sobre la tarjeta */
+    transition: opacity 0.2s;
+}
+
+.link-card:hover .delete-btn {
+    opacity: 1;
+}
+
+.delete-btn:hover { color: #ff4444; }
+
+/* Formulario y botones extra */
+.add-action-area { text-align: center; margin-top: 40px; }
+.hidden { display: none; }
+.btn-ghost { background: transparent; border: 1px dashed #555; color: #666; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+.btn-ghost:hover { border-color: #888; color: #888; }
+
+.form-box {
+    background: #1a1a1a;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #333;
+    max-width: 400px;
+    margin: 20px auto;
+    text-align: left;
+}
+.form-box h3 { margin-top: 0; color: #ccc; }
+
+input, select {
+    width: 100%;
+    background: #2a2a2a;
+    border: 1px solid #444;
+    padding: 10px;
+    margin-bottom: 10px;
+    color: white;
+    border-radius: 6px;
+    box-sizing: border-box; /* Para que no se rompa el ancho */
+}
+
+.btn-primary { background-color: #00d4ff; border: none; padding: 10px 20px; border-radius: 6px; color: #000; font-weight: bold; cursor: pointer; }
+.btn-secondary { background: transparent; border: none; color: #888; cursor: pointer; margin-left: 10px; }

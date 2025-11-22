@@ -9,30 +9,37 @@
 <body>
 
     <div class="container">
-        <header>
-            <h1>Mi TV Center</h1>
-            <p id="status-text">Listo para transmitir</p>
+        <header class="fade-in-up">
+            <h1>Bienvenido, Martín</h1>
+            <p id="status-text">Listo para el show</p>
         </header>
 
-        <div id="link-grid" class="grid">
+        <div id="categories-container">
             </div>
 
-        <button id="btn-add-mode" class="btn-ghost">+ Añadir Sitio</button>
+        <div class="add-action-area">
+            <button id="btn-add-mode" class="btn-ghost">+ Añadir Sitio</button>
+        </div>
 
-        <div id="add-form-container" class="hidden">
+        <div id="add-form-container" class="hidden fade-in">
             <div class="form-box">
+                <h3>Nuevo Acceso Directo</h3>
                 <input type="text" id="input-name" placeholder="Nombre (ej. Fútbol Libre)">
                 <input type="url" id="input-url" placeholder="URL (https://...)">
+                
+                <select id="input-category">
+                    <option value="Deportes">⚽ Deportes</option>
+                    <option value="Peliculas">🎬 Películas</option>
+                    <option value="Series">📺 Series</option>
+                    <option value="Otros">🔗 Otros</option>
+                </select>
+
                 <div class="form-buttons">
                     <button id="btn-save" class="btn-primary">Guardar</button>
                     <button id="btn-cancel" class="btn-secondary">Cancelar</button>
                 </div>
             </div>
         </div>
-    </div>
-
-    <div class="cast-tip">
-        Recuerda: Menú > Guardar y compartir > Enviar...
     </div>
 
     <script src="script.js"></script>
