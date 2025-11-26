@@ -8,9 +8,9 @@ body {
 }
 
 .container {
-    max-width: 900px;
+    max-width: 1100px; /* Aumenté un poco el ancho para que quepa el sidebar */
     margin: 0 auto;
-    padding: 40px 20px;
+    padding: 20px;
 }
 
 /* Animación de entrada */
@@ -24,14 +24,13 @@ body {
     to { opacity: 1; transform: translateY(0); }
 }
 
-.fade-in {
-    animation: fadeIn 0.3s ease-out;
-}
+.fade-in { animation: fadeIn 0.3s ease-out; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
 header {
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 30px;
+    padding-top: 20px;
 }
 
 h1 {
@@ -44,36 +43,100 @@ h1 {
     -webkit-text-fill-color: transparent;
 }
 
-/* Botones de Cast */
-.cast-controls {
-    margin-top: 20px;
+/* --- LAYOUT PRINCIPAL (NUEVO) --- */
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: 1fr 240px; /* Columna principal flexible, Sidebar fija */
+    gap: 30px;
+    align-items: start;
 }
 
-.btn-cast {
-    background-color: #fcba03; /* Un dorado/amarillo para destacar */
-    color: #000;
-    border: none;
-    padding: 12px 30px;
-    font-size: 1rem;
-    font-weight: bold;
-    border-radius: 50px;
-    cursor: pointer;
-    transition: transform 0.2s;
-    box-shadow: 0 0 15px rgba(252, 186, 3, 0.3);
-    display: inline-flex;
+/* Sidebar del Servidor */
+.sidebar {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid #333;
+}
+
+.sidebar-title {
+    margin-top: 0;
+    color: #00d4ff; /* Azul cyan para diferenciar */
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.server-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 columnas dentro del sidebar */
+    gap: 15px;
+}
+
+/* Tarjetas de Servidor (Cuadradas) */
+.server-card {
+    background-color: #1f1f1f;
+    border: 1px solid #444;
+    aspect-ratio: 1 / 1; /* Cuadrado perfecto */
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 10px;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    text-align: center;
+    padding: 10px;
 }
 
-.btn-cast:hover {
-    transform: scale(1.05);
-    background-color: #ffcc33;
+.server-card:hover {
+    background-color: #2a2a2a;
+    transform: translateY(-3px);
+    border-color: #00d4ff;
+    box-shadow: 0 5px 15px rgba(0, 212, 255, 0.1);
 }
 
-/* Secciones y Grid */
-.category-section {
-    margin-bottom: 40px;
+.server-card i {
+    font-size: 2.2rem; /* Icono grande */
+    margin-bottom: 8px;
+    color: #ccc;
 }
+
+.server-card:hover i { color: #fff; }
+
+.server-name {
+    font-size: 0.75rem; /* Texto chico */
+    color: #888;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+    white-space: nowrap;
+}
+
+/* --- ESTILOS RESPONSIVE (MOBILE) --- */
+@media (max-width: 768px) {
+    .dashboard-layout {
+        grid-template-columns: 1fr; /* Una sola columna */
+    }
+
+    .sidebar {
+        order: -1; /* Mueve el sidebar ARRIBA del todo */
+        margin-bottom: 20px;
+    }
+    
+    .server-grid {
+        grid-template-columns: repeat(4, 1fr); /* 4 iconos por fila en movil */
+    }
+}
+
+/* --- ESTILOS GENERALES (Mantenidos) --- */
+.category-section { margin-bottom: 40px; }
 
 .category-title {
     color: #555;
@@ -87,11 +150,10 @@ h1 {
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 15px;
 }
 
-/* Tarjetas */
 .link-card {
     background-color: #1a1a1a;
     border: 1px solid #333;
@@ -111,38 +173,30 @@ h1 {
     border-color: #444;
 }
 
-/* Iconos de las webs */
-.site-icon {
-    width: 24px;
-    height: 24px;
-    border-radius: 4px;
-}
-
-.site-name {
-    font-weight: 500;
-    color: #fff;
-}
+.site-icon { width: 24px; height: 24px; border-radius: 4px; }
+.site-name { font-weight: 500; color: #fff; }
 
 .delete-btn {
     position: absolute;
-    right: 10px;
-    top: 10px;
-    background: none;
+    right: 5px;
+    top: 5px;
+    background: rgba(0,0,0,0.5);
     border: none;
-    color: #444;
+    color: #fff;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    line-height: 18px;
     cursor: pointer;
-    font-size: 12px;
-    opacity: 0; /* Solo se ve al pasar el mouse sobre la tarjeta */
+    font-size: 10px;
+    opacity: 0;
     transition: opacity 0.2s;
 }
 
-.link-card:hover .delete-btn {
-    opacity: 1;
-}
+.link-card:hover .delete-btn, .server-card:hover .delete-btn { opacity: 1; }
+.delete-btn:hover { background-color: #ff4444; }
 
-.delete-btn:hover { color: #ff4444; }
-
-/* Formulario y botones extra */
+/* Formulario */
 .add-action-area { text-align: center; margin-top: 40px; }
 .hidden { display: none; }
 .btn-ghost { background: transparent; border: 1px dashed #555; color: #666; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
@@ -167,7 +221,7 @@ input, select {
     margin-bottom: 10px;
     color: white;
     border-radius: 6px;
-    box-sizing: border-box; /* Para que no se rompa el ancho */
+    box-sizing: border-box;
 }
 
 .btn-primary { background-color: #00d4ff; border: none; padding: 10px 20px; border-radius: 6px; color: #000; font-weight: bold; cursor: pointer; }

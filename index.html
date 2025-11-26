@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TV Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -14,8 +15,18 @@
             <p id="status-text">Listo para el show</p>
         </header>
 
-        <div id="categories-container">
-            </div>
+        <div class="dashboard-layout fade-in-up">
+            
+            <main id="categories-container">
+                </main>
+
+            <aside id="server-sidebar" class="sidebar">
+                <h3 class="sidebar-title">Server Status</h3>
+                <div id="server-grid" class="server-grid">
+                    </div>
+            </aside>
+
+        </div>
 
         <div class="add-action-area">
             <button id="btn-add-mode" class="btn-ghost">+ Añadir Sitio</button>
@@ -24,14 +35,15 @@
         <div id="add-form-container" class="hidden fade-in">
             <div class="form-box">
                 <h3>Nuevo Acceso Directo</h3>
-                <input type="text" id="input-name" placeholder="Nombre (ej. Fútbol Libre)">
-                <input type="url" id="input-url" placeholder="URL (https://...)">
+                <input type="text" id="input-name" placeholder="Nombre (ej. Portainer)">
+                <input type="url" id="input-url" placeholder="URL (http://192.168.1.X:9000)">
                 
                 <select id="input-category">
                     <option value="Deportes">⚽ Deportes</option>
                     <option value="Peliculas">🎬 Películas</option>
                     <option value="Series">📺 Series</option>
                     <option value="Otros">🔗 Otros</option>
+                    <option value="Server">🖥️ Server (HomeLab)</option>
                 </select>
 
                 <div class="form-buttons">
